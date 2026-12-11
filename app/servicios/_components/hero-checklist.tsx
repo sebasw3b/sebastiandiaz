@@ -4,10 +4,10 @@ import { checklist } from "@/config/services"
 
 export function HeroChecklist() {
   return (
-    <div className="rounded-xl border border-border bg-card p-6 sm:p-8">
+    <div className="rounded-xl border border-border bg-card p-6">
       <div className="flex items-center justify-between gap-3">
         <p className="font-semibold">{checklist.title}</p>
-        <span className="rounded-full bg-accent px-3 py-1 text-xs font-medium text-accent-foreground">
+        <span className="shrink-0 rounded-full bg-accent px-3 py-1 text-xs whitespace-nowrap font-medium text-accent-foreground">
           {checklist.badge}
         </span>
       </div>

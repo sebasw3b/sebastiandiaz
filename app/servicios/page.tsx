@@ -14,9 +14,11 @@ import {
   steps,
 } from "@/config/services"
 
-import { HeroChecklist } from "./_components/hero-checklist"
+import { HeroShowcase } from "./_components/hero-showcase"
 import { PackageCard } from "./_components/package-card"
 import { ServiceIcon } from "./_components/service-icon"
+import { SiteNav } from "./_components/site-nav"
+import { ToolsMarquee } from "./_components/tools-marquee"
 
 export const metadata: Metadata = {
   title: "Servicios",
@@ -44,28 +46,38 @@ function Avatar({ size }: { size: number }) {
 
 export default function ServiciosPage() {
   return (
-    <main className="brand-servicios flex flex-1 flex-col">
-      <section className="py-16 sm:py-24">
+    <main className="brand-servicios flex flex-1 flex-col overflow-x-clip pt-4">
+      <SiteNav mailto={mailto} />
+      <section id="inicio" className="scroll-mt-24 pt-12 pb-10 sm:pt-20">
         <div
           className={`${container} grid items-center gap-12 lg:grid-cols-[1.15fr_1fr] lg:gap-16`}
         >
           <div className="flex flex-col items-start gap-7">
-            <div className="flex items-center gap-3">
+            <div className="rise-in flex items-center gap-3">
               <Avatar size={44} />
               <p className="text-sm">
-                <span className="font-semibold">Sebastián Díaz</span>
+                <span className="font-semibold">{hero.greeting}</span>
                 <span className="block text-muted-foreground">
                   {hero.eyebrow}
                 </span>
               </p>
             </div>
-            <h1 className="text-5xl leading-[0.95] font-bold sm:text-6xl xl:text-7xl">
+            <h1
+              style={{ "--rise-delay": "0.08s" } as React.CSSProperties}
+              className="rise-in text-5xl leading-[0.95] font-bold sm:text-6xl xl:text-7xl"
+            >
               {hero.title}
             </h1>
-            <p className="max-w-xl text-lg text-muted-foreground">
+            <p
+              style={{ "--rise-delay": "0.16s" } as React.CSSProperties}
+              className="rise-in max-w-xl text-lg text-muted-foreground"
+            >
               {hero.description}
             </p>
-            <div className="flex flex-wrap gap-3">
+            <div
+              style={{ "--rise-delay": "0.24s" } as React.CSSProperties}
+              className="rise-in flex flex-wrap gap-3"
+            >
               <a
                 href={mailto}
                 className={cn(buttonVariants({ size: "lg" }), cta)}
@@ -81,12 +93,15 @@ export default function ServiciosPage() {
               </a>
             </div>
           </div>
-          <HeroChecklist />
+          <HeroShowcase />
+        </div>
+        <div className={`${container} mt-16 sm:mt-20`}>
+          <ToolsMarquee />
         </div>
       </section>
 
-      <section className="bg-primary py-20 text-primary-foreground sm:py-28">
-        <div className={`${container} flex flex-col gap-12`}>
+      <section id="problemas" className="bg-primary py-20 text-primary-foreground sm:py-28">
+        <div className={`reveal ${container} flex flex-col gap-12`}>
           <h2 className="max-w-3xl text-4xl leading-none font-bold sm:text-6xl">
             ¿Te suena familiar?
           </h2>
@@ -109,8 +124,8 @@ export default function ServiciosPage() {
         </div>
       </section>
 
-      <section id="paquetes" className="scroll-mt-4 py-20 sm:py-28">
-        <div className={`${container} flex flex-col gap-16`}>
+      <section id="paquetes" className="scroll-mt-24 py-20 sm:py-28">
+        <div className={`reveal ${container} flex flex-col gap-16`}>
           <div className="flex flex-col gap-4">
             <h2 className="max-w-3xl text-4xl leading-none font-bold sm:text-6xl">
               Tres paquetes, un camino
@@ -128,8 +143,8 @@ export default function ServiciosPage() {
         </div>
       </section>
 
-      <section className="bg-muted py-20 sm:py-24">
-        <div className={`${container} flex flex-col gap-10`}>
+      <section id="extras" className="bg-muted py-20 sm:py-24">
+        <div className={`reveal ${container} flex flex-col gap-10`}>
           <h2 className="text-3xl font-bold sm:text-4xl">Extras para sumar</h2>
           <ul className="grid gap-4 sm:grid-cols-2">
             {addons.map((addon) => (
@@ -153,8 +168,8 @@ export default function ServiciosPage() {
         </div>
       </section>
 
-      <section className="py-20 sm:py-28">
-        <div className={`${container} flex flex-col gap-14`}>
+      <section id="proceso" className="scroll-mt-24 py-20 sm:py-28">
+        <div className={`reveal ${container} flex flex-col gap-14`}>
           <h2 className="text-3xl font-bold sm:text-4xl">Cómo trabajamos</h2>
           <ol className="grid gap-10 sm:grid-cols-3 sm:gap-0">
             {steps.map((step, index) => (
@@ -173,8 +188,10 @@ export default function ServiciosPage() {
         </div>
       </section>
 
-      <section className="pb-20 sm:pb-28">
-        <div className={`${container} grid gap-10 lg:grid-cols-[1fr_1.6fr]`}>
+      <section id="preguntas" className="scroll-mt-24 pb-20 sm:pb-28">
+        <div
+          className={`reveal ${container} grid gap-10 lg:grid-cols-[1fr_1.6fr]`}
+        >
           <h2 className="text-3xl font-bold sm:text-4xl">
             Preguntas frecuentes
           </h2>
@@ -200,8 +217,8 @@ export default function ServiciosPage() {
         </div>
       </section>
 
-      <section className="bg-primary py-20 text-primary-foreground sm:py-28">
-        <div className={`${container} flex flex-col items-start gap-8`}>
+      <section id="contacto" className="bg-primary py-20 text-primary-foreground sm:py-28">
+        <div className={`reveal ${container} flex flex-col items-start gap-8`}>
           <Avatar size={72} />
           <h2 className="max-w-3xl text-4xl leading-none font-bold sm:text-6xl">
             Hagamos que tu negocio esté listo para vender

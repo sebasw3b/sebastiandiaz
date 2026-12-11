@@ -15,7 +15,7 @@ export function PackageCard({ pkg }: { pkg: ServicePackage }) {
   return (
     <article
       className={cn(
-        "relative flex flex-col gap-7 rounded-xl border p-7",
+        "relative flex flex-col gap-7 rounded-xl border p-7 transition-transform duration-300 hover:-translate-y-1.5",
         featured
           ? "border-primary bg-primary text-primary-foreground md:-my-6 md:py-12"
           : "border-border bg-card text-card-foreground"

@@ -171,6 +171,69 @@
     animation-delay: var(--check-delay, 0s);
 }
 
+/* Movimiento de /servicios: una secuencia de carga, la cinta de herramientas y la entrada de secciones al hacer scroll. */
+.brand-servicios {
+    interpolate-size: allow-keywords;
+}
+
+@keyframes rise-in {
+    from { opacity: 0; transform: translateY(20px); }
+}
+
+.rise-in {
+    animation: rise-in 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+    animation-delay: var(--rise-delay, 0s);
+}
+
+@keyframes fan-in {
+    from { opacity: 0; transform: translateX(0) rotate(0deg) scale(0.82); }
+}
+
+.fan-card {
+    transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+    animation: fan-in 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) 0.25s backwards;
+}
+
+.fan-left { transform: translateX(-64%) rotate(-8deg) scale(0.9); }
+.fan-right { transform: translateX(64%) rotate(8deg) scale(0.9); }
+.fan:hover .fan-left { transform: translateX(-68%) rotate(-11deg) scale(0.9); }
+.fan:hover .fan-right { transform: translateX(68%) rotate(11deg) scale(0.9); }
+
+@keyframes marquee {
+    to { transform: translateX(-50%); }
+}
+
+.marquee-track {
+    animation: marquee 45s linear infinite;
+}
+
+.marquee:hover .marquee-track {
+    animation-play-state: paused;
+}
+
+@keyframes section-rise {
+    from { opacity: 0.4; transform: translateY(56px) scale(0.97); }
+}
+
+@supports (animation-timeline: view()) {
+    .reveal {
+        animation: section-rise linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 45%;
+    }
+}
+
+.brand-servicios details::details-content {
+    block-size: 0;
+    overflow: hidden;
+    transition: block-size 0.35s ease, content-visibility 0.35s allow-discrete;
+}
+
+.brand-servicios details[open]::details-content {
+    block-size: auto;
+}
+
 @media (prefers-reduced-motion: reduce) {
-    .check-in { animation: none; }
+    .check-in, .rise-in, .fan-card, .marquee-track, .reveal { animation: none; }
+    .fan-card { transition: none; }
 }

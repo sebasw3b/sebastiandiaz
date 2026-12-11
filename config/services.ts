@@ -32,6 +32,7 @@ export type ServiceAddon = {
 }
 
 export const hero = {
+  greeting: "Hola, soy Sebastián.",
   eyebrow: "Marketing digital para negocios",
   title: "Organizo tu negocio para que puedas vender en internet",
   description:
@@ -192,3 +193,51 @@ export const faqs = [
       "Sí. Es la idea: arrancás por Arranque y, si te sirve, el costo se descuenta si seguís con Despegue.",
   },
 ] as const
+
+export const nav = {
+  name: "Sebastián Díaz",
+  links: [
+    { href: "#paquetes", label: "Paquetes" },
+    { href: "#proceso", label: "Proceso" },
+    { href: "#preguntas", label: "Preguntas" },
+  ],
+  cta: "Escribime",
+} as const
+
+export const tools = {
+  label: "Herramientas con las que trabajo",
+  items: [
+    "Instagram",
+    "WhatsApp Business",
+    "Google Business Profile",
+    "Canva",
+    "Tiendanube",
+    "Mercado Pago",
+    "Meta Ads",
+    "CapCut",
+    "Google Analytics",
+    "Notion",
+  ],
+} as const
+
+export const showcase = {
+  profile: {
+    handle: "@tumarca",
+    name: "Tu marca",
+    bio: [
+      "Qué vendés, en una línea",
+      "Envíos a todo el país",
+      "Comprá por WhatsApp",
+    ],
+    highlights: ["Precios", "Envíos", "Opiniones"],
+  },
+  catalog: {
+    title: "Catálogo",
+    items: [
+      { name: "Producto estrella", price: "$ 18.500" },
+      { name: "Combo x2", price: "$ 32.000" },
+      { name: "Gift card", price: "$ 10.000" },
+    ],
+    action: "Agregar",
+  },
+} as const
