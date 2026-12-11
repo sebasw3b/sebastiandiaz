@@ -25,6 +25,7 @@
     --color-input: var(--input);
     --color-border: var(--border);
     --color-destructive: var(--destructive);
+    --color-accent-soft: var(--accent-soft);
     --color-accent-foreground: var(--accent-foreground);
     --color-accent: var(--accent);
     --color-muted-foreground: var(--muted-foreground);
@@ -131,4 +132,45 @@
   h1, h2, h3 {
     @apply font-heading font-semibold tracking-tight text-balance;
     }
+}
+
+/* Identidad de /servicios: tinta marino + cobalto sobre papel frío. Siempre en claro. */
+.brand-servicios {
+    --background: #f2f4f7;
+    --foreground: #0f1b2d;
+    --card: #ffffff;
+    --card-foreground: #0f1b2d;
+    --primary: #0f1b2d;
+    --primary-foreground: #f2f4f7;
+    --secondary: #ffffff;
+    --secondary-foreground: #0f1b2d;
+    --muted: #e3e8ef;
+    --muted-foreground: #4f5d75;
+    --accent: #2f4bff;
+    --accent-soft: #9eafff;
+    --accent-foreground: #ffffff;
+    --border: #c9d2de;
+    --input: #c9d2de;
+    --ring: #2f4bff;
+    background-color: var(--background);
+    color: var(--foreground);
+}
+
+.brand-servicios :is(h1, h2, h3) {
+    font-family: var(--font-display), var(--font-sans);
+    letter-spacing: -0.03em;
+}
+
+@keyframes check-in {
+    from { opacity: 0; transform: scale(0.4); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+.check-in {
+    animation: check-in 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+    animation-delay: var(--check-delay, 0s);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .check-in { animation: none; }
 }

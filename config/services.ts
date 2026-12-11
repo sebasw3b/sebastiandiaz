@@ -1,6 +1,20 @@
 // Sugerencias iniciales: precios y alcances son hipótesis a validar con datos reales.
+export type ServiceIconName =
+  | "clipboard"
+  | "rocket"
+  | "trending"
+  | "store"
+  | "message"
+  | "camera"
+  | "template"
+  | "bot"
+  | "phone"
+  | "search"
+  | "bag"
+
 export type ServicePackage = {
   id: string
+  icon: ServiceIconName
   name: string
   tagline: string
   audience: string
@@ -11,6 +25,7 @@ export type ServicePackage = {
 }
 
 export type ServiceAddon = {
+  icon: ServiceIconName
   name: string
   description: string
   price: string
@@ -31,15 +46,39 @@ export const contact = {
 } as const
 
 export const problems = [
-  "Tenés Instagram, pero no sabés qué publicar ni cómo convertirlo en ventas.",
-  "Los clientes preguntan lo mismo por WhatsApp una y otra vez.",
-  "No tenés un lugar donde mostrar productos, precios y cómo comprar.",
-  "Si alguien busca tu negocio en Google, no te encuentra o ve datos viejos.",
+  {
+    icon: "phone",
+    text: "Tenés Instagram, pero no sabés qué publicar ni cómo convertirlo en ventas.",
+  },
+  {
+    icon: "message",
+    text: "Los clientes preguntan lo mismo por WhatsApp una y otra vez.",
+  },
+  {
+    icon: "bag",
+    text: "No tenés un lugar donde mostrar productos, precios y cómo comprar.",
+  },
+  {
+    icon: "search",
+    text: "Si alguien busca tu negocio en Google, no te encuentra o ve datos viejos.",
+  },
 ] as const
+
+export const checklist = {
+  title: "Tu negocio, ordenado",
+  badge: "Listo para vender",
+  items: [
+    "Instagram con bio y destacadas claras",
+    "WhatsApp Business con catálogo",
+    "Google Business al día",
+    "Landing publicada con botón de compra",
+  ],
+} as const
 
 export const packages: readonly ServicePackage[] = [
   {
     id: "arranque",
+    icon: "clipboard",
     name: "Arranque",
     tagline: "Dejá tu negocio ordenado y presentable",
     audience: "Para quien ya vende, pero todo está desprolijo.",
@@ -55,6 +94,7 @@ export const packages: readonly ServicePackage[] = [
   },
   {
     id: "despegue",
+    icon: "rocket",
     name: "Despegue",
     tagline: "Listo para vender en internet",
     audience: "Para quien quiere un canal de venta propio y claro.",
@@ -72,6 +112,7 @@ export const packages: readonly ServicePackage[] = [
   },
   {
     id: "crecimiento",
+    icon: "trending",
     name: "Crecimiento",
     tagline: "Contenido constante que trae consultas",
     audience: "Para quien ya está ordenado y necesita visibilidad.",
@@ -89,21 +130,25 @@ export const packages: readonly ServicePackage[] = [
 
 export const addons: readonly ServiceAddon[] = [
   {
+    icon: "store",
     name: "Tienda online",
     description: "Configuración de tienda con carrito y medios de pago.",
     price: "desde USD 250",
   },
   {
+    icon: "bot",
     name: "Automatización de WhatsApp",
     description: "Saludos, preguntas frecuentes y derivación de consultas.",
     price: "USD 80",
   },
   {
+    icon: "camera",
     name: "Fotos y reels de producto",
     description: "Sesión de contenido para tus productos o tu local.",
     price: "USD 90",
   },
   {
+    icon: "template",
     name: "Plantillas de contenido",
     description: "Kit editable en Canva con tu identidad visual.",
     price: "USD 60",
